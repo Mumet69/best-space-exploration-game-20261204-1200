@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Cartographer — Survey of the Veyl Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+
+<!-- Mission tracker -->
+<div id="mission-panel" class="panel">
+  <div class="title">STARLIGHT CARTOGRAPHER</div>
+  <div class="subtitle">Survey of the Veyl Reach</div>
+  <div class="goal">
+    <div id="goal-chart">Chart worlds: <span class="todo">0 / 6</span></div>
+    <div id="goal-cargo">Gather cargo: <span class="todo">0 / 60</span></div>
+  </div>
+  <div id="world-list" class="world-list mono"></div>
+</div>
+
+<!-- Ship resources -->
+<div id="ship-panel" class="panel">
+  <h2>Survey Ship &ldquo;Kestrel&rdquo;</h2>
+  <div class="row"><span class="label">Fuel</span><span class="value mono"><span id="fuel-value">100</span><small> / 100</small></span></div>
+  <div class="bar"><div id="fuel-fill" style="width:100%"></div></div>
+  <div class="row"><span class="label">Hull</span><span class="value mono"><span id="hull-value">100</span><small> / 100</small></span></div>
+  <div class="bar"><div id="hull-fill" style="width:100%"></div></div>
+  <div class="row"><span class="label">Cargo</span><span class="value mono"><span id="cargo-value">0</span><small> units</small></span></div>
+  <div class="row"><span class="label">Credits</span><span class="value credits mono" id="credits-value">0 cr</span></div>
+  <div class="row"><span class="label">Survey time</span><span class="value mono" id="time-value">00:00</span></div>
+</div>
+
+<!-- Discovery log -->
+<div id="log-panel" class="panel">
+  <h2>Discovery Log</h2>
+  <ul id="log-list"></ul>
+</div>
+
+<!-- Controls -->
+<div id="help-panel" class="panel">
+  <div><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> / arrows — thrust &amp; steer</div>
+  <div><span class="key">Click</span> — set nav target &nbsp;·&nbsp; <span class="key">E</span> — scan nearby world</div>
+  <div><span class="key">Space</span> — brake &nbsp;·&nbsp; <span class="key">P</span> — pause &nbsp;·&nbsp; <span class="key">R</span> — restart &nbsp;·&nbsp; <span class="key">M</span> — mute</div>
+</div>
+
+<div id="toast"></div>
+<div id="scan-banner">Scanning&hellip;</div>
+
+<!-- Title overlay -->
+<div id="title-overlay" class="overlay">
+  <div class="card">
+    <h1>STARLIGHT <span class="accent">CARTOGRAPHER</span></h1>
+    <div class="tagline">Survey of the Veyl Reach</div>
+    <p>You are the pilot of the survey ship <b>Kestrel</b>, first visitor to the
+    uncharted Veyl Reach. Six worlds circle the star Solmar — and nobody knows
+    what any of them holds.</p>
+    <ul class="brief">
+      <li>Fly close to a world and press <b>E</b> to scan it — charting reveals its riches.</li>
+      <li>Harvest the glowing resource nodes that appear around charted worlds.</li>
+      <li><b>Fuel</b> burns on every thrust. Refuel at Haven Ring station, or gather helium wisps.</li>
+      <li>Beware the asteroid belts and Solmar&rsquo;s flare zone — both chew through your hull.</li>
+      <li>Finish the survey: <b>chart all 6 worlds and gather 60 cargo</b>.</li>
+    </ul>
+    <button id="start-btn" class="big-btn">BEGIN SURVEY</button>
+    <div class="hint">Keyboard + mouse &nbsp;·&nbsp; plays fully offline &nbsp;·&nbsp; click a world on the map to fly there</div>
+  </div>
+</div>
+
+<!-- Pause overlay -->
+<div id="pause-overlay" class="overlay hidden">
+  <div class="card">
+    <h1>PAUSED</h1>
+    <p>The Kestrel holds position while you catch your breath.</p>
+    <button id="resume-btn" class="big-btn">RESUME</button>
+    <div class="hint">Press P to resume · R to restart the survey</div>
+  </div>
+</div>
+
+<!-- Results overlay -->
+<div id="results-overlay" class="overlay hidden">
+  <div class="card">
+    <h1>SURVEY <span class="accent">COMPLETE</span></h1>
+    <div class="tagline">The Veyl Reach is charted</div>
+    <p>Every world mapped, every hold full. The Cartographers&rsquo; Guild salutes you, pilot.</p>
+    <div class="results mono" id="results-list"></div>
+    <button id="again-btn" class="big-btn">SURVEY AGAIN</button>
+    <div class="hint">Press R to start a new survey</div>
+  </div>
+</div>
+
+<!-- Wrecked overlay -->
+<div id="wrecked-overlay" class="overlay hidden">
+  <div class="card">
+    <h1>HULL <span class="accent">LOST</span></h1>
+    <p>The Kestrel broke apart in the dark. The Guild recovered your charts — the Reach keeps its secrets for another pilot.</p>
+    <div class="results mono" id="wrecked-list"></div>
+    <button id="retry-btn" class="big-btn">TRY AGAIN</button>
+    <div class="hint">Press R to restart the survey</div>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

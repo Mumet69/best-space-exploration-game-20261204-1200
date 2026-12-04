@@ -1,0 +1,218 @@
+/* Starlight Cartographer — interface styling.
+   Dark glass panels, cyan/amber survey-instrument palette, monospace figures. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #04060f;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #d7e6f2;
+  user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background: #04060f;
+  cursor: crosshair;
+}
+
+.panel {
+  position: fixed;
+  background: rgba(7, 13, 28, 0.78);
+  border: 1px solid rgba(94, 200, 235, 0.45);
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 5;
+}
+
+.panel h2 {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7fd4ef;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.mono { font-family: "Cascadia Mono", "SF Mono", Consolas, monospace; }
+
+/* ---- top-left: mission tracker ---- */
+#mission-panel { top: 12px; left: 12px; width: 268px; }
+#mission-panel .title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f2f7ff;
+  line-height: 1.1;
+}
+#mission-panel .subtitle {
+  font-size: 11px;
+  color: #8fb6c9;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 2px 0 8px;
+}
+#mission-panel .goal { font-size: 13px; line-height: 1.55; color: #d7e6f2; }
+#mission-panel .goal .done { color: #7fe3a0; }
+#mission-panel .goal .todo { color: #ffb454; }
+#mission-panel .world-list { margin-top: 6px; font-size: 12px; line-height: 1.5; }
+#mission-panel .world-list .charted { color: #7fe3a0; }
+#mission-panel .world-list .pending { color: #8fa8bb; }
+
+/* ---- top-right: ship resources ---- */
+#ship-panel { top: 12px; right: 12px; width: 258px; text-align: right; }
+#ship-panel .row { display: flex; justify-content: space-between; align-items: baseline; margin: 3px 0; }
+#ship-panel .label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8fb6c9; }
+#ship-panel .value { font-size: 17px; font-weight: 700; color: #f2f7ff; }
+#ship-panel .value small { font-size: 11px; color: #8fb6c9; font-weight: 400; }
+.bar {
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+  margin: 2px 0 7px;
+}
+.bar > div { height: 100%; border-radius: 5px; transition: width 0.15s linear; }
+#fuel-fill { background: linear-gradient(90deg, #1f9ed1, #5ee6ff); }
+#hull-fill { background: linear-gradient(90deg, #2fae62, #7fe3a0); }
+#hull-fill.low { background: linear-gradient(90deg, #d13a2f, #ff7a5c); }
+#ship-panel .credits { font-size: 20px; color: #ffd479; }
+
+/* ---- right: discovery log ---- */
+#log-panel { top: 292px; right: 12px; width: 258px; max-height: 300px; overflow: hidden; }
+#log-list { list-style: none; font-size: 12px; line-height: 1.45; }
+#log-list li { margin-bottom: 7px; padding-left: 8px; border-left: 3px solid #3a6b84; color: #c6d9e6; }
+#log-list li.tag-scan { border-left-color: #5ee6ff; }
+#log-list li.tag-cargo { border-left-color: #ffd479; }
+#log-list li.tag-fuel { border-left-color: #7fe3a0; }
+#log-list li.tag-hazard { border-left-color: #ff7a5c; }
+#log-list li.tag-mission { border-left-color: #c9a7ff; }
+#log-list .time { color: #6f8ea3; font-size: 10px; margin-right: 5px; }
+#log-list li b { color: #f2f7ff; }
+
+/* ---- bottom-left: controls ---- */
+#help-panel { bottom: 12px; left: 12px; font-size: 12px; line-height: 1.65; color: #a9c3d4; }
+#help-panel b { color: #eaf4fb; }
+#help-panel .key {
+  display: inline-block;
+  min-width: 18px;
+  text-align: center;
+  padding: 0 4px;
+  margin-right: 2px;
+  border: 1px solid #4a6b7e;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf4fb;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+}
+
+/* ---- center toast ---- */
+#toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 22px;
+  background: rgba(7, 13, 28, 0.88);
+  border: 1px solid rgba(127, 227, 160, 0.7);
+  border-radius: 8px;
+  color: #eafff1;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 8;
+  text-align: center;
+  max-width: 640px;
+}
+#toast.show { opacity: 1; }
+#toast .sub { display: block; font-size: 12px; font-weight: 400; color: #a9c3d4; margin-top: 3px; }
+
+/* ---- scan banner ---- */
+#scan-banner {
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  background: rgba(7, 20, 34, 0.9);
+  border: 1px solid rgba(94, 230, 255, 0.7);
+  border-radius: 6px;
+  color: #bff1ff;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: none;
+  z-index: 8;
+}
+#scan-banner.show { display: block; }
+
+/* ---- full-screen overlays ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 6, 15, 0.72);
+  z-index: 20;
+}
+.overlay.hidden { display: none; }
+.overlay .card {
+  width: 620px;
+  max-width: 92vw;
+  padding: 30px 34px;
+  background: rgba(7, 13, 28, 0.94);
+  border: 1px solid rgba(94, 200, 235, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 8px 44px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+.overlay h1 {
+  font-size: 34px;
+  letter-spacing: 0.08em;
+  color: #f2f7ff;
+  margin-bottom: 4px;
+}
+.overlay h1 .accent { color: #5ee6ff; }
+.overlay .tagline {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7fd4ef;
+  margin-bottom: 16px;
+}
+.overlay p { font-size: 14px; line-height: 1.65; color: #c6d9e6; margin-bottom: 12px; }
+.overlay p b { color: #f2f7ff; }
+.overlay .brief { text-align: left; font-size: 13.5px; }
+.overlay .brief li { margin: 5px 0 5px 18px; }
+.overlay .big-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 34px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #04121c;
+  background: linear-gradient(180deg, #7fe9ff, #2fb9e8);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.overlay .big-btn:hover { filter: brightness(1.12); }
+.overlay .results { text-align: left; font-size: 14px; line-height: 1.9; margin: 10px 0; }
+.overlay .results .row { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(127, 212, 239, 0.25); padding: 2px 0; }
+.overlay .results .row span:last-child { font-weight: 700; color: #ffd479; }
+.overlay .hint { font-size: 12px; color: #8fb6c9; margin-top: 14px; }
